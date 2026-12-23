@@ -1,0 +1,475 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love of Priyanka ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #090909;
+    color: white;
+    font-family: Georgia, serif;
+    text-align: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.page {
+    min-height: 100vh;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background: radial-gradient(circle, #43101d, #090909 70%);
+}
+
+.page.active {
+    display: flex;
+}
+
+h1 {
+    color: #ff4265;
+    font-size: clamp(30px, 7vw, 45px);
+    margin: 20px 0;
+    text-shadow: 0 0 15px red;
+}
+
+h2 {
+    color: #ff6380;
+    margin: 20px;
+}
+
+p {
+    color: #eee;
+    font-size: 18px;
+    line-height: 1.8;
+    margin: 15px;
+}
+
+.heart {
+    font-size: 65px;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.3); }
+}
+
+input {
+    padding: 15px;
+    width: 270px;
+    max-width: 90%;
+    border: 2px solid #ff4265;
+    background: #1b1014;
+    color: white;
+    border-radius: 25px;
+    text-align: center;
+    font-size: 17px;
+    outline: none;
+    margin: 15px;
+}
+
+button {
+    background: #d90038;
+    color: white;
+    border: none;
+    padding: 15px 35px;
+    border-radius: 30px;
+    font-size: 17px;
+    margin: 15px;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 0 15px #a50032;
+}
+
+button:hover {
+    background: #ff3158;
+    transform: scale(1.08);
+}
+
+.question-box {
+    background: #190d11;
+    border: 1px solid #ff4265;
+    border-radius: 25px;
+    padding: 35px 20px;
+    width: min(90%, 500px);
+    box-shadow: 0 0 30px #5c1027;
+}
+
+#questionNumber {
+    color: #ff9aaa;
+    font-size: 14px;
+}
+
+.progress {
+    width: 90%;
+    max-width: 400px;
+    height: 7px;
+    background: #32121b;
+    border-radius: 10px;
+    margin: 20px;
+    overflow: hidden;
+}
+
+#progressBar {
+    height: 100%;
+    width: 0%;
+    background: #ff4265;
+    transition: .4s;
+}
+
+.final-message {
+    max-width: 600px;
+    line-height: 2;
+    color: #ffdce3;
+}
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    animation: floatUp 5s linear forwards;
+    pointer-events: none;
+    z-index: 100;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+footer {
+    color: #ff8295;
+    padding: 15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1: ENTER NAME -->
+
+<div class="page active" id="page1">
+
+    <div class="heart">❤️</div>
+
+    <h1>Hey My Love!</h1>
+
+    <p>
+        Someone special has prepared<br>
+        a little surprise for you... 🥹
+    </p>
+
+    <h2>Enter Your Name 💌</h2>
+
+    <input type="text" id="boyName"
+    placeholder="Enter your name here">
+
+    <button onclick="startLove()">
+        Open My Heart ❤️
+    </button>
+
+    <p>Made with love by Priyanka 🖤</p>
+
+</div>
+
+
+<!-- PAGE 2: WELCOME -->
+
+<div class="page" id="page2">
+
+    <div class="heart">💗</div>
+
+    <h1 id="welcomeTitle"></h1>
+
+    <p>
+        Welcome to the little world of
+        <br>
+        <b style="color:#ff6380">
+            The Love of Priyanka ❤️
+        </b>
+    </p>
+
+    <p>
+        Before your birthday surprise,<br>
+        I have some important questions for you! 😌
+    </p>
+
+    <button onclick="showQuestion()">
+        Let's Start Baby 💋
+    </button>
+
+</div>
+
+
+<!-- PAGE 3: YES QUESTIONS -->
+
+<div class="page" id="page3">
+
+    <div class="question-box">
+
+        <div class="heart">💘</div>
+
+        <p id="questionNumber">Question 1</p>
+
+        <div class="progress">
+            <div id="progressBar"></div>
+        </div>
+
+        <h2 id="questionText"></h2>
+
+        <button onclick="nextQuestion()">
+            YES ❤️
+        </button>
+
+        <p id="reaction"></p>
+
+    </div>
+
+</div>
+
+
+<!-- PAGE 4: BIRTHDAY SURPRISE -->
+
+<div class="page" id="page4">
+
+    <div class="heart">❤️‍🔥</div>
+
+    <h1>Happy Birthday My Love!</h1>
+
+    <h2 id="finalName"></h2>
+
+    <div class="final-message">
+
+        <p>
+            Finally! You said YES to all my questions! 😂❤️
+        </p>
+
+        <p>
+            My love, you are one of the most beautiful
+            parts of my life.
+        </p>
+
+        <p>
+            Your smile makes my day brighter,
+            your happiness means everything to me,
+            and having you in my life is my favourite blessing.
+        </p>
+
+        <p>
+            On your birthday, I wish you endless happiness,
+            success, good health and all the dreams
+            your heart wishes for.
+        </p>
+
+        <p>
+            I hope we make millions of beautiful memories
+            together and keep choosing each other every day.
+        </p>
+
+        <p>
+            You are my favourite headache, my biggest smile,
+            my sweetest comfort and my forever person.
+        </p>
+
+        <h2>
+            I LOVE YOU FOREVER! ❤️
+        </h2>
+
+        <h1>🎂 HAPPY BIRTHDAY 🎂</h1>
+
+        <p>
+            With endless love,<br>
+            Yours, Priyanka 💋
+        </p>
+
+    </div>
+
+    <button onclick="createHearts()">
+        More Love For You ❤️
+    </button>
+
+    <footer>
+        Made with endless love by Priyanka 🖤
+    </footer>
+
+</div>
+
+
+<script>
+
+// Change pages
+function changePage(pageId) {
+
+    document.querySelectorAll(".page")
+    .forEach(page => page.classList.remove("active"));
+
+    document.getElementById(pageId)
+    .classList.add("active");
+
+}
+
+
+// Enter name
+let name = "";
+
+function startLove() {
+
+    name = document.getElementById("boyName")
+    .value.trim();
+
+    if (name === "") {
+        alert("Please enter your name, my love ❤️");
+        return;
+    }
+
+    document.getElementById("welcomeTitle")
+    .innerText = "Welcome, " + name + " ❤️";
+
+    document.getElementById("finalName")
+    .innerText = name + " 🖤";
+
+    changePage("page2");
+
+    createHearts();
+
+}
+
+
+// All 16 cute questions
+const questions = [
+
+    "Do you love me? 🥹❤️",
+
+    "Am I your favourite person? 😘",
+
+    "Will you always make me smile? 💗",
+
+    "Will you hold my hand forever? 🫶",
+
+    "Will you give me unlimited hugs? 🤗",
+
+    "Will you tolerate my cute drama? 😂",
+
+    "Will you stay beside me in every situation? 🥺",
+
+    "Am I your forever girl? 💍",
+
+    "Will you celebrate every birthday with me? 🎂",
+
+    "Do you promise to keep loving your Priyanka? ❤️‍🔥",
+
+    "Will you be my favourite headache forever? 😂",
+
+    "Will you give me kisses whenever I ask? 💋",
+
+    "Will you choose me in every lifetime? ❤️",
+
+    "Will you travel the world with me? 🌍",
+
+    "Will you be my forever Valentine? 🌹",
+
+    "Will you choose your Priyanka in every lifetime? 🥹❤️"
+
+];
+
+let currentQuestion = 0;
+
+
+// Start questions
+function showQuestion() {
+
+    currentQuestion = 0;
+
+    changePage("page3");
+
+    displayQuestion();
+
+}
+
+
+// Display current question
+function displayQuestion() {
+
+    document.getElementById("questionNumber")
+    .innerText =
+    "Question " + (currentQuestion + 1) +
+    " of " + questions.length;
+
+    document.getElementById("questionText")
+    .innerText = questions[currentQuestion];
+
+    document.getElementById("progressBar")
+    .style.width =
+    ((currentQuestion + 1) / questions.length * 100) + "%";
+
+    document.getElementById("reaction")
+    .innerText = "";
+
+}
+
+
+// YES button
+function nextQuestion() {
+
+    createHearts();
+
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+
+        displayQuestion();
+
+    } else {
+
+        changePage("page4");
+
+        createHearts();
+
+    }
+
+}
+
+
+// Floating hearts animation
+function createHearts() {
+
+    for (let i = 0; i < 20; i++) {
+
+        let heart = document.createElement("div");
+
+        heart.className = "floating";
+
+        heart.innerText =
+        ["❤️", "💗", "💕", "💋", "🌹"]
+        [Math.floor(Math.random() * 5)];
+
+        heart.style.left = Math.random() * 100 + "vw";
+
+        heart.style.fontSize = "25px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
